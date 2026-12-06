@@ -71,6 +71,9 @@ function scoreSentence(text) {
   if ((text.match(/third time/g) || []).length >= 2) score += 2;
   if (/without changing a line/.test(text)) score += 2;
   if (text.length < 140) score += 1;
+  // The entry gate caps at 280 characters: a candidate that busts it is
+  // unusable no matter how well it scores, so push it out of contention.
+  if (text.length > 280) score -= 10;
   if (!/diff|PR|comment|test|variable|release/.test(text)) score -= 2;
   if (/because|so basically|let me explain/.test(text)) score -= 2;
   return score;
